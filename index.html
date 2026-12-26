@@ -17,7 +17,7 @@
   <div class="brand">
     <img src="assets/logo.png" alt="Turbo Desktop">
     <span class="name">Turbo Desktop</span>
-    <span class="version">v0.2.4</span>
+    <span class="version">v0.2.5</span>
   </div>
   <div class="spacer"></div>
   <nav>
@@ -550,7 +550,7 @@ config.inspector_enabled = Rails.env.development?
 
         <section id="connection">
           <h2>Connection loss</h2>
-          <p class="intro">The shell watches your server and reports failures in Hotwire Native's vocabulary: <code class="inline" style="font-size:13px">network_failure</code>, <code class="inline" style="font-size:13px">timeout_failure</code>, <code class="inline" style="font-size:13px">http_failure</code>, and <code class="inline" style="font-size:13px">page_load_failure</code> mean here what they mean on mobile.</p>
+          <p class="intro">The shell watches your server and reports failures in Hotwire Native's vocabulary: <code class="inline" style="font-size:13px">network_failure</code>, <code class="inline" style="font-size:13px">timeout_failure</code>, <code class="inline" style="font-size:13px">http_failure</code>, and <code class="inline" style="font-size:13px">page_load_failure</code> mean here what they mean on mobile. One is the desktop's own: <code class="inline" style="font-size:13px">port_in_use</code>, when the app starts its own server and something else already holds the port. The window says so and waits for your server instead of opening on the stranger.</p>
 
           <div class="card-grid mb">
             <div class="card"><div class="t">Unreachable at launch</div><div class="b">The window opens on a bundled error page, and moves to your app as soon as the server answers.</div></div>
@@ -602,7 +602,7 @@ config.inspector_enabled = Rails.env.development?
 
         <section id="rails-gem">
           <h2>Rails gem</h2>
-          <p class="intro">The <code class="inline" style="font-size:13px">turbo_desktop-rails</code> gem gives your app shell awareness. Detection reads the User-Agent, e.g. <code class="inline" style="font-size:12.5px">Turbo Desktop/0.2.4 (macOS; aarch64)</code>.</p>
+          <p class="intro">The <code class="inline" style="font-size:13px">turbo_desktop-rails</code> gem gives your app shell awareness. Detection reads the User-Agent, e.g. <code class="inline" style="font-size:12.5px">Turbo Desktop/0.2.5 (macOS; aarch64)</code>.</p>
 
           <div class="tbl tbl-helpers mb">
             <div class="tbl-head"><div>Helper</div><div>Returns</div></div>
@@ -779,10 +779,10 @@ cargo tauri icon path/to/your-icon.png</pre>
 
 git tag v1.0.0 &amp;&amp; git push origin v1.0.0   # every platform, in CI</pre>
           </div>
-          <p class="note">Tauri cannot cross-compile, so the <a href="https://github.com/aguspe/turbo_desktop/blob/main/.github/workflows/release.yml" target="_blank" rel="noopener">release workflow</a> builds macOS, Windows, and Linux on their own runners and attaches the installers to a draft GitHub Release. Copy it into your app's <code class="inline">.github/workflows/</code>. Set <code class="inline">server_url</code> to your production URL before building.</p>
+          <p class="note">Tauri cannot cross-compile, so the <a href="https://github.com/aguspe/turbo_desktop/blob/main/.github/workflows/release.yml" target="_blank" rel="noopener">release workflow</a> builds macOS, Windows, and Linux on their own runners and attaches the installers to a draft GitHub Release. <code class="inline">turbo-desktop new</code> and <code class="inline">init</code> write it into your app's <code class="inline">.github/workflows/</code>, and keep one that is already there. Set <code class="inline">server_url</code> to your production URL before building.</p>
 
           <h3>Signing</h3>
-          <p class="note" style="margin:0">Builds are unsigned by default. They run, but macOS Gatekeeper and Windows SmartScreen warn about them. Signing is also what makes the bundled config tamper-resistant. The <a href="https://github.com/aguspe/turbo_desktop/blob/main/docs/DISTRIBUTION.md" target="_blank" rel="noopener">distribution guide</a> covers signing, notarization, and auto-update.</p>
+          <p class="note" style="margin:0">Builds are unsigned by default. They run, but macOS Gatekeeper and Windows SmartScreen warn about them. Add the six <code class="inline">APPLE_*</code> repository secrets and the release workflow signs and notarizes macOS builds; nothing in it needs editing. Signing is also what makes the bundled config tamper-resistant. The <a href="https://github.com/aguspe/turbo_desktop/blob/main/docs/DISTRIBUTION.md" target="_blank" rel="noopener">distribution guide</a> covers signing, notarization, and auto-update.</p>
         </section>
 
         <section id="comparison">
